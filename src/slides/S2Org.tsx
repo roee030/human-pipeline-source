@@ -54,47 +54,52 @@ export default function S2Org({ dir, sel, onSel }: { dir: number; sel: RoleId; o
         {/* TREE */}
         <div className="w-[880px] shrink-0 flex flex-col">
           <Item className="w-[320px] mx-auto">
-            <div className="text-center text-[12px] font-bold tracking-widest uppercase text-slate-400 mb-1.5">Sets the “Why” and the business goals</div>
+            <div className="text-center text-[12px] font-bold tracking-widest uppercase text-slate-400 mb-1.5">Sets the “Why”. Hears customers via Sales, Support & CS</div>
             <Node id="business" sel={sel} onSel={onSel} big />
           </Item>
           <Item>
             <Drop h={14} />
-            <div className="mx-auto h-[2px] w-[66.6%] rounded bg-slate-300" />
+            <div className="mx-auto h-[2px] w-[75%] rounded bg-slate-300" />
           </Item>
-          <Item className="grid grid-cols-3 gap-4">
-            {(['pm', 'pgm', 'architect'] as RoleId[]).map((id) => (
-              <div key={id}>
+          <Item className="grid grid-cols-4 gap-3">
+            {(['pm', 'ux', 'pgm', 'architect'] as RoleId[]).map((id) => (
+              <div key={id} className="flex flex-col">
                 <Drop h={12} />
-                <Node id={id} sel={sel} onSel={onSel} />
+                <div className="flex-1 min-h-0 flex"><div className="w-full"><Node id={id} sel={sel} onSel={onSel} tall /></div></div>
               </div>
             ))}
           </Item>
           <Item className="text-center">
-            <div className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-[12px] font-bold text-slate-500 tracking-wide uppercase">
-              Cross-functional partners
+            <div className="mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-[12px] font-bold text-slate-500 tracking-wide uppercase">
+              Cross-functional partners (product, design, planning, architecture)
             </div>
             <Drop h={14} />
           </Item>
           <Item className={`${card} p-4 flex-1 min-h-0 flex flex-col`}>
             <div className="flex items-center gap-2 mb-3">
-              <span className="text-[12px] font-bold tracking-widest uppercase text-slate-400">Engineering tree</span>
+              <span className="text-[12px] font-bold tracking-widest uppercase text-slate-400">Engineering tree: leadership → squad</span>
               <span className="h-px flex-1 bg-slate-200" />
             </div>
-            <div className="flex items-stretch gap-3 flex-1 min-h-0">
-              <div className="w-[216px] shrink-0">
+            <div className="flex items-stretch gap-2.5 flex-1 min-h-0">
+              <div className="w-[204px] shrink-0 flex flex-col gap-1.5 justify-center">
+                <Node id="vp" sel={sel} onSel={onSel} />
+                <Node id="director" sel={sel} onSel={onSel} />
+              </div>
+              <ArrowRight size={18} className="text-slate-300 self-center shrink-0" />
+              <div className="w-[146px] shrink-0">
                 <Node id="gl" sel={sel} onSel={onSel} tall />
               </div>
-              <ArrowRight size={20} className="text-slate-300 self-center shrink-0" />
-              <div className="w-[216px] shrink-0">
+              <ArrowRight size={18} className="text-slate-300 self-center shrink-0" />
+              <div className="w-[146px] shrink-0">
                 <Node id="tl" sel={sel} onSel={onSel} tall />
               </div>
-              <ArrowRight size={20} className="text-slate-300 self-center shrink-0" />
-              <div className="flex-1 rounded-xl bg-slate-50 border border-dashed border-slate-300 p-2.5 flex flex-col min-w-0">
+              <ArrowRight size={18} className="text-slate-300 self-center shrink-0" />
+              <div className="flex-1 rounded-xl bg-slate-50 border border-dashed border-slate-300 p-2 flex flex-col min-w-0">
                 <div className="text-[12px] font-bold text-slate-500 mb-1.5 flex items-center gap-1.5">
                   <CornerDownRight size={13} /> The Squad
                 </div>
-                <div className="grid grid-cols-2 grid-rows-2 gap-2 flex-1 min-h-0">
-                  {(['dev', 'ux', 'qa', 'devops'] as RoleId[]).map((id) => (
+                <div className="grid grid-rows-3 gap-1.5 flex-1 min-h-0">
+                  {(['dev', 'qa', 'devops'] as RoleId[]).map((id) => (
                     <SquadNode key={id} id={id} sel={sel} onSel={onSel} />
                   ))}
                 </div>
@@ -149,13 +154,13 @@ function SquadNode({ id, sel, onSel }: { id: RoleId; sel: RoleId; onSel: (r: Rol
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.96 }}
       transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-      className="bg-white rounded-xl flex items-center gap-2.5 px-2.5 py-2 text-left h-full"
+      className="bg-white rounded-xl flex items-center gap-2 px-2 py-1 text-left h-full"
       style={{
         border: `1.5px solid ${on ? A.c : '#E2E8F0'}`,
         boxShadow: on ? `0 0 0 3px ${A.c}22` : '0 1px 2px rgba(15,23,42,.05)',
       }}
     >
-      <Avatar kind={id} size={42} />
+      <Avatar kind={id} size={36} />
       <span className="text-[14px] font-bold text-slate-800 leading-tight">{r.short}</span>
     </motion.button>
   )

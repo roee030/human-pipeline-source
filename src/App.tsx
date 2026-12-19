@@ -5,6 +5,10 @@ import { STAGE_H, STAGE_W } from './theme'
 import { fmt, useCountdown, useFit } from './util'
 import type { RoleId } from './data'
 import S1Cover from './slides/S1Cover'
+import SCascade from './slides/SCascade'
+import SJourney from './slides/SJourney'
+import SStory from './slides/SStory'
+import SPlaybook from './slides/SPlaybook'
 import S2Org from './slides/S2Org'
 import S3Funnel from './slides/S3Funnel'
 import S4Walk1 from './slides/S4Walk1'
@@ -12,7 +16,7 @@ import S5Walk2, { type Rollout } from './slides/S5Walk2'
 import S6Methods from './slides/S6Methods'
 import S7Guide from './slides/S7Guide'
 
-const TITLES = ['Cover', 'People & Org Tree', 'How Ideas Trickle Down', 'Walkthrough · Steps 1–4', 'Walkthrough · Steps 5–7', 'How We Work', 'Who Do I Talk To?']
+const TITLES = ['Cover', 'People & Org Tree', 'Strategy → Your Sprint', 'Request → Production', 'How Ideas Trickle Down', 'Walkthrough · Steps 1–4', 'Walkthrough · Steps 5–7', 'A Story from the Field', 'How We Work', 'Who Do I Talk To?', 'Stuck? Do Exactly This']
 const N = TITLES.length
 
 export default function App() {
@@ -20,6 +24,8 @@ export default function App() {
   const [dir, setDir] = useState(1)
   const [role, setRole] = useState<RoleId>('business')
   const [stage, setStage] = useState(0)
+  const [lvl, setLvl] = useState(1)
+  const [jstage, setJstage] = useState(0)
   const [roll, setRoll] = useState<Rollout>('canary')
   const timer = useCountdown()
   const { ref, scale } = useFit(STAGE_W, STAGE_H)
@@ -64,11 +70,15 @@ export default function App() {
             <AnimatePresence mode="wait" custom={dir} initial={false}>
               {slide === 0 && <S1Cover key="s1" dir={dir} onGo={go} />}
               {slide === 1 && <S2Org key="s2" dir={dir} sel={role} onSel={setRole} />}
-              {slide === 2 && <S3Funnel key="s3" dir={dir} stage={stage} onStage={setStage} />}
-              {slide === 3 && <S4Walk1 key="s4" dir={dir} />}
-              {slide === 4 && <S5Walk2 key="s5" dir={dir} roll={roll} onRoll={setRoll} />}
-              {slide === 5 && <S6Methods key="s6" dir={dir} />}
-              {slide === 6 && <S7Guide key="s7" dir={dir} />}
+              {slide === 2 && <SCascade key="s3" dir={dir} lvl={lvl} onLvl={setLvl} />}
+              {slide === 3 && <SJourney key="s4" dir={dir} stage={jstage} onStage={setJstage} />}
+              {slide === 4 && <S3Funnel key="s5" dir={dir} stage={stage} onStage={setStage} />}
+              {slide === 5 && <S4Walk1 key="s6" dir={dir} />}
+              {slide === 6 && <S5Walk2 key="s7" dir={dir} roll={roll} onRoll={setRoll} />}
+              {slide === 7 && <SStory key="s8" dir={dir} />}
+              {slide === 8 && <S6Methods key="s9" dir={dir} />}
+              {slide === 9 && <S7Guide key="s10" dir={dir} />}
+              {slide === 10 && <SPlaybook key="s11" dir={dir} />}
             </AnimatePresence>
           </div>
         )}
@@ -99,7 +109,7 @@ export default function App() {
               </button>
             ))}
           </div>
-          <span className="text-[14px] font-extrabold tabular-nums text-slate-700 w-[44px]">
+          <span className="text-[14px] font-extrabold tabular-nums text-slate-700 w-[52px]">
             {slide + 1} / {N}
           </span>
         </div>

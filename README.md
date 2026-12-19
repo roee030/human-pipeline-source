@@ -1,6 +1,6 @@
 # From Idea to App: The Human Journey
 
-An interactive 7-slide presentation for a 15-minute talk to junior developers about how a product idea moves through the people and roles of a tech company, plus a Hebrew speaker guide (script and study guide for every slide).
+An interactive 11-slide presentation for a 15-minute talk to junior developers about how a product idea moves through the people and roles of a tech company, plus a Hebrew speaker guide (script and study guide for every slide).
 
 - **Presentation:** `docs/index.html` (single self-contained file)
 - **Speaker guide (Hebrew):** `docs/guide.html`

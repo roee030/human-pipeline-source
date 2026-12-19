@@ -10,7 +10,7 @@ const PILLS = [
 ]
 
 export default function S1Cover({ dir, onGo }: { dir: number; onGo: (i: number) => void }) {
-  const jump = [1, 3, 5]
+  const jump = [1, 5, 8]
   return (
     <Frame dir={dir} className="!flex-row !justify-between items-center px-[56px] gap-4">
       <div className="w-[724px] shrink-0">

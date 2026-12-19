@@ -152,6 +152,10 @@ SLIDES = [
       ("איך אני מקבל גישה להבנת המשתמש?","שואלים את ה-PM, צופים בנתונים או במחקרי משתמשים, ומנסים את המוצר בעצמכם כמו משתמש.")]),
 ]
 
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from extra import patch
+SLIDES = patch(SLIDES)
+
 GLOSS = [
  ("API Gateway","נקודת כניסה אחת לבקשות ל-Backend; אימות וניתוב."),
  ("Canary","פריסה לאחוז קטן של משתמשים לפני כולם."),
@@ -242,7 +246,7 @@ footer{{color:var(--mut);font-size:14px;text-align:center;margin-top:40px}}
 @media print{{nav,.btn{{display:none}}section{{break-inside:avoid}}body{{font-size:14px}}}}
 </style></head>
 <body><div class="wrap">
-<div class="top"><div><h1>מדריך הדובר: From Idea to App</h1><p class="sub">תסריט ומדריך לימוד לכל שקף. 15 דקות, 7 שקפים.</p></div>
+<div class="top"><div><h1>מדריך הדובר: From Idea to App</h1><p class="sub">תסריט ומדריך לימוד לכל שקף. 15 דקות, 11 שקפים.</p></div>
 <a class="btn" href="./index.html" target="_blank">פתח את המצגת ↗</a></div>
 <nav>{toc}<a href="#gloss">מילון</a></nav>
 
@@ -252,14 +256,15 @@ footer{{color:var(--mut);font-size:14px;text-align:center;margin-top:40px}}
   <li>פתח את המצגת במסך מלא (F11 או Ctrl+Cmd+F). היא מתאימה את עצמה לכל גודל מסך, בלי גלילה.</li>
   <li>ניווט: חץ ימינה או רווח = הבא, חץ שמאלה = הקודם. אפשר גם ללחוץ על הנקודות או הכפתורים בתחתית.</li>
   <li>הטיימר למטה מתחיל ב-15:00 ונדלק רק בלחיצה על ▶. מתחת ל-2 דקות הוא הופך לאדום.</li>
-  <li>אינטראקציות קיימות רק בשקפים 2, 3 ו-5. כל השאר הם שקפי הסבר שעוברים עליהם בקול.</li>
+  <li>אינטראקציות (לחיצות) קיימות בשקפים 2, 3, 4, 5, 7 ו-8. כל השאר הם שקפי הסבר שעוברים עליהם בקול.</li>
+  <li>הסיפור הראשון בשקף 8 (כפתור ה-CSV) בדוי, ומסומן כך על השקף. Knight Capital אמיתי ומתועד. פרטים בשקף 8 למטה.</li>
   <li>המצגת באנגלית והתסריט בעברית. המונחים המקצועיים נשארים באנגלית בכוונה, כי זה מה שיגידו להם בעבודה.</li>
  </ul>
  <h3>חלוקת זמן</h3>
  <div class="timeline">
-  <div style="width:6.7%;background:#2563EB">1</div><div style="width:16.7%;background:#2563EB">2 · 2:30</div><div style="width:13.3%;background:#F59E0B">3 · 2:00</div><div style="width:16.7%;background:#10B981">4 · 2:30</div><div style="width:16.7%;background:#10B981">5 · 2:30</div><div style="width:13.3%;background:#F59E0B">6 · 2:00</div><div style="width:13.3%;background:#F43F5E">7 · 2:00</div><div style="width:2.7%;background:#94A3B8"></div>
+  <div style="width:5.00%;background:#2563EB">1</div><div style="width:11.67%;background:#2563EB">2</div><div style="width:8.33%;background:#06B6D4">3</div><div style="width:10.00%;background:#10B981">4</div><div style="width:6.67%;background:#10B981">5</div><div style="width:10.00%;background:#10B981">6</div><div style="width:10.00%;background:#10B981">7</div><div style="width:8.33%;background:#2563EB">8</div><div style="width:6.67%;background:#F59E0B">9</div><div style="width:6.67%;background:#F59E0B">10</div><div style="width:10.00%;background:#F43F5E">11</div><div style="width:6.67%;background:#94A3B8">Q</div>
  </div>
- <p style="font-size:14px;color:var(--mut);margin:0">סה"כ 14:30 לשקפים ו-30 שניות מרווח לשאלות. אם אתה נגמר בזמן, קצר את שקף 6 (תעבור על כל כרטיס במשפט אחד).</p>
+ <p style="font-size:14px;color:var(--mut);margin:0">סה"כ 14:00 לשקפים ודקה לשאלות וסיכום. אם אתה נגמר בזמן: דלג על שקף 5 (Funnel) וקצר את שקף 9 (How we work), וקבל כמעט שלוש דקות. אל תוותר על שקפים 3, 4 ו-11, אלה החלקים החדשים והחשובים. בשקף 8 תבחר סיפור אחד.</p>
 </div>
 
 {body}

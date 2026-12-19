@@ -2,6 +2,9 @@ import { useId } from 'react'
 import { motion } from 'framer-motion'
 import {
   Briefcase,
+  Building2,
+  Headphones,
+  Map as MapIcon,
   Code2,
   Compass,
   CalendarClock,
@@ -35,6 +38,9 @@ interface Look {
 }
 
 const LOOKS: Record<AvatarKind, Look> = {
+  cs: { skin: '#F6D3B3', hair: '#92400E', style: 'long', acc: 'headset', c: '#F59E0B', tint: '#FFFBEB', icon: Headphones },
+  vp: { skin: '#D9A07A', hair: '#94A3B8', style: 'side', acc: 'tie', c: '#1E293B', tint: '#F1F5F9', icon: Building2 },
+  director: { skin: '#F2C9A5', hair: '#334155', style: 'short', acc: 'tie', c: '#475569', tint: '#F1F5F9', icon: MapIcon },
   business: { skin: '#F2C9A5', hair: '#334155', style: 'side', acc: 'tie', c: '#F59E0B', tint: '#FFFBEB', icon: Briefcase },
   pm: { skin: '#E8B48E', hair: '#7C2D12', style: 'long', acc: 'lanyard', c: '#2563EB', tint: '#EFF6FF', icon: Compass },
   pgm: { skin: '#F6D3B3', hair: '#1E293B', style: 'bun', acc: 'lanyard', c: '#06B6D4', tint: '#ECFEFF', icon: CalendarClock },

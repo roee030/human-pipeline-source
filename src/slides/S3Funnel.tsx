@@ -14,7 +14,7 @@ export default function S3Funnel({ dir, stage, onStage }: { dir: number; stage: 
   return (
     <Frame dir={dir} className="px-10 pt-8 pb-5">
       <SlideHead
-        kicker="Part 1 · From fuzzy to precise"
+        kicker="Part 1 · From fuzzy to precise (the artifacts)"
         title="How ideas trickle down"
         sub="Every step translates the idea into something more specific. Click a stage."
         accent="amber"
