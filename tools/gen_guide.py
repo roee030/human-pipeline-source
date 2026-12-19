@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
-import html
+import html, re
 
-def e(s): return html.escape(s, quote=False)
+_LAT = re.compile(r"(?:\d+%?\s)?[A-Za-z][A-Za-z0-9'./&+\-]*(?:\s(?:[A-Za-z0-9][A-Za-z0-9'./&+\-%]*|\u2190|\u2192))*")
+def e(s):
+    t = html.escape(s, quote=False)
+    return _LAT.sub(lambda m: '<bdi dir="ltr">' + m.group(0) + '</bdi>', t)
 
 SLIDES = [
  dict(n=1, title="שער: From Idea to App", time="1:00", acc="#2563EB",
@@ -83,7 +86,7 @@ SLIDES = [
   qa=[("בפועל זה לוקח כל כך הרבה אנשים?","בארגון גדול כן, ולכן כל כך חשוב להבין את התפקידים. בחברה קטנה כמה מהשלבים קורים בשיחה אחת."),
       ("מה אם הצוות לא מספיק בזמן?","ה-Project Manager ו-Group Lead מקבלים את זה מוקדם דרך עדכונים (ראה שקף 6) ומחליטים: להזיז תאריך, להוריד scope או להוסיף אנשים.")]),
  dict(n=5, title="דוגמה אמיתית 2: שלבים 5 עד 7", time="2:30", acc="#10B981",
-  screen="שלושה כרטיסים: 5 (Group Lead ← Team Lead) עם תוכנית קיבולת, 6 (Team Lead ← UX, Devs, QA) עם חמש כרטיסיות Jira, 7 (Devs+QA+DevOps ← משתמשים) עם מתג Rollout, טלפון ומונה אחוזים.",
+  screen="שלושה כרטיסים. כרטיס 5: ה-Group Lead מעביר ל-Team Lead, עם תוכנית קיבולת. כרטיס 6: ה-Team Lead מעביר ל-UX, למפתחים ול-QA, עם חמש כרטיסיות Jira. כרטיס 7: המפתחים, ה-QA וה-DevOps מוסרים למשתמשים, עם מתג Rollout, טלפון ומונה אחוזים.",
   clicks=["קרא את שלבים 5 ו-6 משמאל לימין, והצבע על תוכנית הקיבולת ועל רשימת ה-Jira.",
           "בכרטיס 7 לחץ על \"10% Canary\" (ברירת מחדל) והראה שרק 10% מהמשתמשים מקבלים את הפיצ'ר.",
           "לחץ על \"100% Live\": הפס מתמלא, הטלפון מציג \"Card frozen\" ושיחות התמיכה יורדות.",
@@ -96,7 +99,7 @@ SLIDES = [
   ],
   study=[
    ("Capacity ו-Sprint","Capacity = כמה עבודה הצוות יכול לקחת בספרינט (בדרך כלל שבועיים). כשמגבילים את ה-scope, דוחים דברים \"נחמדים\" לספרינט הבא."),
-   ("BE / Mobile","BE = Backend (שירותים, API, בסיסי נתונים). Mobile = אפליקציית iOS/Android/React Native. הפיצ'ר צריך את שניהם."),
+   ("BE ו-Mobile","BE = Backend (שירותים, API, בסיסי נתונים). Mobile = אפליקציית iOS/Android/React Native. הפיצ'ר צריך את שניהם."),
    ("Jira ticket","יחידת עבודה: כותרת, תיאור, קריטריוני קבלה (acceptance criteria), בעלים וסטטוס. כרטיס טוב קטן וברור."),
    ("Idempotency","פעולה אידמפוטנטית נותנת אותה תוצאה גם אם מבצעים אותה פעמיים. כאן: אם המשתמש לוחץ פעמיים על Freeze, הכרטיס יהיה מוקפא פעם אחת, בלי שגיאה ובלי פעולה כפולה. בדרך כלל מממשים עם מפתח ייחודי לבקשה (idempotency key)."),
    ("Pull Request (PR)","בקשה למזג את השינוי שלך ל-main. מישהו אחר קורא את הקוד, מעיר, ורק אז מאשר. זה Code Review."),
@@ -179,7 +182,7 @@ def slide_html(s):
 <section id="s{s['n']}" style="--acc:{s['acc']}">
   <header><span class="num">{s['n']}</span><h2>{e(s['title'])}</h2><span class="time">⏱ {s['time']}</span></header>
   <div class="grid">
-    <div class="card"><h3>מה רואים על המסך</h3><p>{e(s['screen'])}</p><h3>מה ללחוץ</h3>{li(s['clicks'])}</div>
+    <div class="card"><h3>מה רואים על המסך</h3><p>{e(s['screen'].replace(' ← ',' ואז '))}</p><h3>מה ללחוץ</h3>{li(s['clicks'])}</div>
     <div class="card script"><h3>מה להגיד (תסריט)</h3>{sc}<p class="hint">הסוגריים המרובעים הם הוראות במה, לא טקסט להקראה. אפשר לדבר בחופשיות: חשוב שהמסרים והמונחים יהיו נכונים.</p></div>
   </div>
   <div class="card"><h3>מה צריך לדעת ולהבין (Study Guide)</h3><div class="terms">{study}</div>{qa}</div>
